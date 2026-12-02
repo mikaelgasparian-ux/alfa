@@ -155,6 +155,16 @@
   }
 }
 
+/* A condensed, less blocky display face gives headings a firmer tone. */
+h1,
+h2,
+h3 {
+  font-family: "Roboto Condensed", "Arial Narrow", "Aptos Narrow", "Liberation Sans Narrow", var(--font-sans);
+  font-stretch: condensed;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
 /* Scroll reveal: content is visible by default; only below-the-fold blocks get hidden by JS. */
 [data-reveal="hidden"] {
   opacity: 0;

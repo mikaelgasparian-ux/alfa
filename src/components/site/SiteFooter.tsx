@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 
 import logo from "@/assets/company-logo.webp.asset.json";
 import { company, contacts, navItems } from "@/content/site";
@@ -59,16 +60,26 @@ export function SiteFooter() {
           <div className="lg:col-span-4">
             <p className={columnTitle}>Контакты</p>
             <ul className="mt-5 space-y-3">
-              <li>
+              <li className="flex items-center gap-2">
+                <Phone aria-hidden className="size-4 shrink-0 text-brand" />
                 <FieldValue field={contacts.phone} tone="dark" />
               </li>
-              <li>
+              <li className="flex items-center gap-2">
+                <Mail aria-hidden className="size-4 shrink-0 text-brand" />
                 <FieldValue field={contacts.email} tone="dark" />
               </li>
-              <li>
+              <li className="flex items-center gap-2">
+                <MapPin aria-hidden className="size-4 shrink-0 text-brand" />
                 <FieldValue field={contacts.address} tone="dark" />
               </li>
             </ul>
+            <div aria-label="Демонстрационные мессенджеры" className="mt-6 flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-2 border border-snow/20 px-3 py-2 text-xs font-bold"><Send aria-hidden className="size-4 text-brand" />Telegram</span>
+              <span className="inline-flex items-center gap-2 border border-snow/20 px-3 py-2 text-xs font-bold"><MessageCircle aria-hidden className="size-4 text-brand" />MAX</span>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-snow/50">
+              Демонстрационные контакты — заменить перед запуском.
+            </p>
             <p className="mt-5 text-base font-semibold text-snow/80">
               {company.city}, {company.region}
             </p>

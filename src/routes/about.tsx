@@ -11,7 +11,7 @@ import {
   buttonOutline,
 } from "@/components/site/primitives";
 import { Reveal } from "@/components/site/Reveal";
-import { LicenseBlock, VehiclePhoto } from "@/components/site/sections";
+import { LicenseBlock, SecurityPhoto } from "@/components/site/sections";
 import { company, pageMeta } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: pageMeta(
       "О компании — Альфа Охрана",
-      "ООО ЧОО «АЛЬФА ОХРАНА ГРУПП» — частная охранная организация из Симферополя. Совокупный опыт руководства и сотрудников — более 30 лет.",
+      "ООО ЧОО «АЛЬФА ОХРАНА ГРУПП» — частная охранная организация из Симферополя с более чем 30-летним опытом в охранной сфере.",
     ),
   }),
   component: AboutPage,
@@ -102,8 +102,8 @@ function AboutPage() {
               <SectionHeading
                 tone="dark"
                 eyebrow="Опыт команды"
-                title="Более 30 лет совокупного опыта"
-                lead="Это суммарный профессиональный опыт руководства и сотрудников компании — не возраст организации. За этой цифрой стоят люди, которые знают работу на практике."
+                title="Более 30 лет опыта в охранной сфере"
+                lead="Более трёх десятилетий практики в сфере охраны объектов, пропускного режима и безопасности."
               />
             </Reveal>
           </div>
@@ -139,11 +139,11 @@ function AboutPage() {
           </ul>
           <Reveal className="mt-12 lg:mt-16">
             <div className="relative aspect-[4/3] overflow-hidden bg-paper-deep sm:aspect-[1536/681]">
-              <VehiclePhoto className="absolute inset-0 size-full object-[58%_50%]" />
+              <SecurityPhoto className="absolute inset-0 size-full object-[58%_50%]" />
             </div>
             <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mute">
-                Фирменный автомобиль «Альфа Охрана»
+                Сотрудник охраны на объекте
               </p>
               <Link to="/advantages" className={buttonOutline}>
                 Наши преимущества

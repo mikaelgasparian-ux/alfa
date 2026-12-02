@@ -1,14 +1,14 @@
-import { FileText, MapPin } from "lucide-react";
+import { FileText, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 
-import vehicle from "@/assets/branded-vehicle.jpg.asset.json";
-import { advantages, company, contacts, directions, licenseFields } from "@/content/site";
+import logo from "@/assets/company-logo.webp.asset.json";
+import { advantages, company, contacts, directions, galleryItems, licenseFields } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 import { LeadForm } from "./LeadForm";
-import { Container, EditorNote, Eyebrow, FieldValue, Placeholder } from "./primitives";
+import { Container, EditorNote, Eyebrow, Placeholder } from "./primitives";
 import { Reveal } from "./Reveal";
 
-export function VehiclePhoto({
+export function SecurityPhoto({
   priority = false,
   className,
 }: {
@@ -17,10 +17,10 @@ export function VehiclePhoto({
 }) {
   return (
     <img
-      src={vehicle.url}
-      alt="Фирменный автомобиль «Альфа Охрана» с маркировкой компании"
-      width={1536}
-      height={681}
+      src="/images/hero-security-guard.jpg"
+      alt="Сотрудник охраны со спины на входе в коммерческий объект"
+      width={1600}
+      height={900}
       {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
       className={cn("object-cover", className)}
     />
@@ -67,8 +67,7 @@ export function DirectionsList() {
 export function DirectionsNote() {
   return (
     <EditorNote>
-      Перечень услуг ещё не утверждён, поэтому конкретные направления не указаны. Карточки ниже —
-      заготовки: заказчик заменит названия и описания после согласования.
+      Предварительный перечень направлений для макета. Перед запуском сайта его нужно подтвердить с компанией.
     </EditorNote>
   );
 }
@@ -161,50 +160,43 @@ export function LicenseBlock() {
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
       <Reveal className="lg:col-span-5">
-        <div className="relative mx-auto flex aspect-[3/4] w-full max-w-sm flex-col items-center justify-center gap-5 border border-dashed border-ink/35 bg-paper bg-hatch p-8 text-center lg:mx-0 lg:max-w-none">
-          <span aria-hidden className="absolute left-0 top-0 h-14 w-1 bg-brand" />
-          <span aria-hidden className="absolute left-0 top-0 h-1 w-14 bg-brand" />
-          <FileText aria-hidden className="size-10 text-ink/40" strokeWidth={1.25} />
-          <div>
-            <p className="text-lg font-extrabold tracking-[-0.01em] text-ink sm:text-xl">
-              Место для скана лицензии
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-mute">
-              Изображение документа добавляется после проверки
-            </p>
+        <article className="relative mx-auto w-full max-w-lg overflow-hidden border border-ink/15 bg-snow p-5 shadow-[10px_12px_0_rgba(23,25,27,0.10)] sm:p-8 lg:mx-0">
+          <div className="absolute inset-x-0 top-0 h-2 bg-brand" />
+          <div className="flex items-center gap-3 pt-2">
+            <img src={logo.url} alt="" width={800} height={800} className="size-12 rounded-full object-cover" />
+            <p className="text-xs font-black uppercase tracking-[0.12em] text-ink">Альфа Охрана Групп</p>
           </div>
-        </div>
+          <div className="my-5 border-2 border-brand px-3 py-3 text-center text-sm font-black uppercase tracking-[0.06em] text-brand sm:text-base">
+            Макет — не является лицензией
+          </div>
+          <div className="flex items-start gap-3">
+            <FileText aria-hidden className="mt-1 size-5 shrink-0 text-brand" />
+            <div>
+              <h3 className="text-xl font-bold uppercase leading-tight text-ink sm:text-2xl">Охранная деятельность</h3>
+              <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-mute">Условные сведения для макета</p>
+            </div>
+          </div>
+          <dl className="mt-6 border-t border-ink/15">
+            {licenseFields.map((field) => (
+              <div key={field.label} className="grid gap-1 border-b border-ink/15 py-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline sm:gap-4">
+                <dt className="text-[0.625rem] font-bold uppercase tracking-[0.14em] text-mute">{field.label}</dt>
+                <dd className="text-sm font-bold text-ink">{field.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
       </Reveal>
 
       <Reveal className="lg:col-span-7" delay={100}>
         <Eyebrow>Лицензия и доверие</Eyebrow>
-        <h2 className="mt-5 text-[clamp(1.75rem,5.4vw,3.25rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-ink">
-          Работаем на основании лицензии
+        <h2 className="mt-5 text-[clamp(1.75rem,5.4vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.015em] text-ink">
+          Работа на основании лицензии
         </h2>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-mute sm:text-lg">
-          Частная охранная деятельность — лицензируемая сфера. Для клиента лицензия означает
-          работу в правовом поле и понятную ответственность исполнителя.
+          Охранная деятельность организации ведётся на основании лицензии. Подтверждённые реквизиты документа можно добавить после сверки с оригиналом.
         </p>
-
-        <dl className="mt-9 border-t border-ink/15">
-          {licenseFields.map((field) => (
-            <div
-              key={field.label}
-              className="grid gap-2 border-b border-ink/15 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-6"
-            >
-              <dt className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-mute">
-                {field.label}
-              </dt>
-              <dd className="min-w-0 text-base font-semibold text-ink">
-                <FieldValue field={field} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-
         <EditorNote className="mt-7">
-          Сведения о лицензии и её скан нужно добавить после проверки документа. До этого номер и
-          реквизиты на сайте не указываются.
+          Все данные на карточке условные. Перед реальным запуском макет нужно заменить сканом действующей лицензии и проверенными сведениями.
         </EditorNote>
       </Reveal>
     </div>
@@ -216,47 +208,67 @@ export function ContactList({ className }: { className?: string }) {
   return (
     <dl className={cn("border-t border-ink/15", className)}>
       {items.map((field) => (
-        <div
-          key={field.label}
-          className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-6"
-        >
-          <dt className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-mute">
-            {field.label}
-          </dt>
-          <dd className="min-w-0 text-lg font-bold text-ink">
-            <FieldValue field={field} />
-          </dd>
+        <div key={field.label} className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-6">
+          <dt className="flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-mute">{field.label === "Телефон" ? <Phone aria-hidden className="size-4 text-brand" /> : field.label === "Электронная почта" ? <Mail aria-hidden className="size-4 text-brand" /> : <MapPin aria-hidden className="size-4 text-brand" />}{field.label}</dt>
+          <dd className="min-w-0 text-lg font-bold text-ink">{field.value}</dd>
         </div>
       ))}
       <div className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-6">
         <dt className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-mute">Город</dt>
-        <dd className="min-w-0 text-lg font-bold text-ink">
-          {company.city}, {company.region}
+        <dd className="min-w-0 text-lg font-bold text-ink">{company.city}, {company.region}</dd>
+      </div>
+      <div className="grid gap-3 border-b border-ink/15 py-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-6">
+        <dt className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-mute">Мессенджеры</dt>
+        <dd className="flex flex-wrap gap-2">
+          <span className="inline-flex items-center gap-2 border border-ink/15 px-3 py-2 text-xs font-bold"><Send aria-hidden className="size-4 text-brand" />Telegram</span>
+          <span className="inline-flex items-center gap-2 border border-ink/15 px-3 py-2 text-xs font-black"><span aria-hidden className="text-brand">vk</span>ВКонтакте</span>
+          <span className="inline-flex items-center gap-2 border border-ink/15 px-3 py-2 text-xs font-bold"><MessageCircle aria-hidden className="size-4 text-brand" />MAX</span>
         </dd>
       </div>
+      <p className="py-4 text-xs font-semibold uppercase tracking-[0.12em] text-brand-deep">Демо-контакты — заменить перед запуском</p>
     </dl>
   );
 }
 
 export function MapPlaceholder({ className }: { className?: string }) {
   return (
-    <div
-      className={cn(
-        "relative flex min-h-72 flex-col items-center justify-center gap-4 border border-dashed border-ink/35 bg-snow bg-grid-lines p-8 text-center",
-        className,
-      )}
-    >
+    <div className={cn("relative flex min-h-72 flex-col items-center justify-center gap-4 border border-dashed border-ink/35 bg-snow bg-grid-lines p-8 text-center", className)}>
       <span className="inline-flex size-12 items-center justify-center border border-ink/20 bg-snow text-ink/50">
         <MapPin aria-hidden className="size-5" strokeWidth={1.5} />
       </span>
       <div className="bg-snow/90 px-3 py-2">
-        <p className="text-lg font-extrabold tracking-[-0.01em] text-ink sm:text-xl">
-          Карта — добавить после подтверждения адреса
-        </p>
-        <p className="mt-2 text-sm text-mute">
-          {company.city}, {company.region}
-        </p>
+        <p className="text-lg font-bold uppercase tracking-tight text-ink sm:text-xl">Симферополь</p>
+        <p className="mt-2 text-sm text-mute">Тестовая точка · не карта офиса</p>
       </div>
+    </div>
+  );
+}
+
+export function SecurityGallery() {
+  return (
+    <div className="grid gap-4 lg:grid-cols-12">
+      {galleryItems.map((item, index) => (
+        <figure key={item.number} className={cn("group relative isolate min-h-72 overflow-hidden bg-ink sm:min-h-80", index === 0 || index === 3 ? "lg:col-span-7" : "lg:col-span-5")}>
+          <div
+            role="img"
+            aria-label={item.alt}
+            className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]"
+            style={{
+              backgroundImage: "url('/images/security-gallery-grid.jpg')",
+              backgroundSize: "200% 200%",
+              backgroundPosition: item.position,
+            }}
+          />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
+          <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-5 text-snow sm:p-7">
+            <span className="text-xs font-bold tabular-nums tracking-[0.18em] text-snow/70">{item.number}</span>
+            <span className="ml-auto max-w-[80%] text-right text-lg font-bold uppercase leading-tight sm:text-2xl">{item.title}</span>
+          </figcaption>
+        </figure>
+      ))}
+      <p className="lg:col-span-12 text-xs leading-relaxed text-mute">
+        Иллюстративные временные кадры для макета. Позже замените их реальными фотографиями компании.
+      </p>
     </div>
   );
 }

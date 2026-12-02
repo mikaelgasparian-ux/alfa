@@ -9,7 +9,7 @@ import {
   textLink,
 } from "@/components/site/primitives";
 import { Reveal } from "@/components/site/Reveal";
-import { AdvantagesGrid, VehiclePhoto } from "@/components/site/sections";
+import { AdvantagesGrid, SecurityPhoto } from "@/components/site/sections";
 import { pageMeta } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/advantages")({
   head: () => ({
     meta: pageMeta(
       "Преимущества — Альфа Охрана",
-      "Более 30 лет совокупного опыта команды, лицензированная деятельность, работа в Республике Крым, индивидуальный подход и ответственность.",
+      "Более 30 лет опыта в охранной сфере, лицензированная деятельность, работа в Республике Крым, индивидуальный подход и ответственность.",
     ),
   }),
   component: AdvantagesPage,
@@ -58,7 +58,7 @@ function AdvantagesPage() {
       <section className="bg-ink text-snow">
         <div className="grid lg:grid-cols-12">
           <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:col-span-7 lg:aspect-auto lg:min-h-[32rem]">
-            <VehiclePhoto className="absolute inset-0 size-full object-[56%_55%]" />
+            <SecurityPhoto className="absolute inset-0 size-full object-[56%_55%]" />
           </div>
           <div className="flex items-center px-5 py-14 sm:px-8 lg:col-span-5 lg:px-16 lg:py-20">
             <Reveal>

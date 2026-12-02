@@ -18,7 +18,8 @@ import {
   DirectionsNote,
   LicenseBlock,
   RequestSection,
-  VehiclePhoto,
+  SecurityPhoto,
+  SecurityGallery,
 } from "@/components/site/sections";
 import { company, pageMeta } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -27,14 +28,14 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: pageMeta(
       "Альфа Охрана — профессиональная охрана объектов в Крыму",
-      "ООО ЧОО «АЛЬФА ОХРАНА ГРУПП», Симферополь. Опытная команда, индивидуальные решения и ответственный подход к охране объектов в Республике Крым.",
+      "ООО ЧОО «АЛЬФА ОХРАНА ГРУПП». Охрана объектов в Симферополе и Республике Крым.",
     ),
   }),
   component: Index,
 });
 
 const facts = [
-  { value: "30+ лет", label: "совокупный опыт руководства и сотрудников" },
+  { value: "30+ лет", label: "опыта в охранной сфере" },
   { value: "Лицензия", label: "охранная деятельность в правовом поле" },
   { value: "Крым", label: "Симферополь и объекты по республике" },
   { value: "Под задачу", label: "индивидуальное решение для каждого клиента" },
@@ -51,7 +52,7 @@ function Index() {
               {company.legalName} · {company.region}
             </Eyebrow>
             <h1 className="mt-6 text-[clamp(1.875rem,8.4vw,5.5rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.035em] text-ink">
-              Безопасность, которой можно <span className="text-brand">доверять</span>
+              Охрана объектов <span className="text-brand">в Крыму</span>
             </h1>
           </div>
 
@@ -72,15 +73,21 @@ function Index() {
             </div>
 
             <figure className="animate-rise-late lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1">
-              <div className="clip-corner relative aspect-[4/3] overflow-hidden bg-paper-deep sm:aspect-[16/9] lg:aspect-[16/10]">
-                <VehiclePhoto
-                  priority
-                  className="absolute inset-0 size-full object-[56%_55%]"
+              <div className="clip-corner relative aspect-[16/9] overflow-hidden bg-ink">
+                <SecurityPhoto priority className="absolute inset-0 size-full object-center" />
+                <img
+                  src={logo.url}
+                  alt=""
+                  aria-hidden="true"
+                  width={800}
+                  height={800}
+                  className="absolute left-[72%] top-[67%] z-10 size-[9%] -translate-x-1/2 -translate-y-1/2 rotate-[-8deg] rounded-full border-2 border-snow/80 object-cover shadow-[0_3px_8px_rgba(0,0,0,0.65)]"
                 />
+                <span aria-hidden className="absolute bottom-0 left-0 h-2 w-2/5 -skew-x-12 bg-brand" />
               </div>
               <figcaption className="mt-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-mute">
                 <span aria-hidden className="h-3 w-5 -skew-x-12 bg-brand" />
-                Фирменный автомобиль «Альфа Охрана»
+                Сотрудник охраны на объекте «Альфа Охрана»
               </figcaption>
             </figure>
 
@@ -90,10 +97,10 @@ function Index() {
               </p>
               <div className="min-w-0">
                 <p className="text-base font-extrabold leading-snug text-ink">
-                  лет совокупного опыта команды
+                  лет опыта в охранной сфере
                 </p>
                 <p className="mt-1 text-sm leading-snug text-mute">
-                  Суммарный опыт руководства и сотрудников, а не возраст компании
+                  Практический опыт в сфере охраны
                 </p>
               </div>
             </div>
@@ -163,8 +170,7 @@ function Index() {
             <Reveal className="lg:col-span-7">
               <Eyebrow>О компании</Eyebrow>
               <h2 className="mt-5 text-[clamp(1.75rem,5.4vw,3.5rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-ink">
-                Команда, за которой — более 30 лет{" "}
-                <span className="text-brand">совокупного</span> опыта
+                Более 30 лет <span className="text-brand">опыта в охранной сфере</span>
               </h2>
               <div className="mt-8 grid gap-6 text-base leading-relaxed text-mute sm:grid-cols-2 sm:text-lg">
                 <p>
@@ -172,8 +178,8 @@ function Index() {
                   обеспечиваем профессиональную охрану объектов в Республике Крым.
                 </p>
                 <p>
-                  Опыт руководства и сотрудников в сумме превышает 30 лет. Он помогает внимательно
-                  оценивать задачу клиента и предлагать индивидуальные решения.
+                  Более 30 лет опыта в охранной сфере помогают внимательно оценивать объект и предлагать
+                  понятный порядок работы.
                 </p>
               </div>
               <Link to="/about" className={cn(buttonOutline, "mt-9")}>
@@ -236,28 +242,20 @@ function Index() {
       </section>
 
       {/* Альфа в работе */}
-      <section className="bg-paper pt-16 lg:pt-28">
+      <section className="bg-paper py-16 lg:py-28">
         <Container>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-14">
             <Reveal className="lg:col-span-7">
-              <SectionHeading eyebrow="Альфа в работе" title="Узнаваемы на объектах и в городе" />
+              <SectionHeading eyebrow="Альфа в работе" title="Охрана начинается с внимания к деталям" />
             </Reveal>
             <Reveal className="lg:col-span-5" delay={100}>
               <p className="text-base leading-relaxed text-mute sm:text-lg">
-                Фирменный автомобиль с маркировкой «Альфа Охрана». Раздел можно дополнить
-                реальными фотографиями после согласования с заказчиком.
+                Рабочие моменты на входной группе, посту и в диспетчерской.
               </p>
             </Reveal>
           </div>
           <Reveal className="mt-10 lg:mt-14">
-            <figure className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden bg-paper-deep sm:aspect-[1536/681]">
-                <VehiclePhoto className="absolute inset-0 size-full object-[58%_50%]" />
-              </div>
-              <figcaption className="absolute bottom-0 left-0 max-w-[85%] bg-ink px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-snow sm:px-6 sm:py-4">
-                Фирменный автомобиль компании
-              </figcaption>
-            </figure>
+            <SecurityGallery />
           </Reveal>
         </Container>
       </section>
